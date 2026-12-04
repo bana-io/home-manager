@@ -151,14 +151,16 @@ in
     socat
     netcat
     traceroute
-    tshark
+    # tshark # alias for wireshark-cli; conflicts with `wireshark` (which already includes `tshark`)
     dnsutils
     unixtools.netstat
     gping
     mtr
     iftop
-    # wireshark
-    wireshark-cli
+    # Wireshark
+    wireshark # builds as wireshark-qt and includes bin/androiddump
+    android-tools # provides adb, required by androiddump
+    # wireshark-cli
     sshpass
     tailscale
 
@@ -233,6 +235,10 @@ in
     gnomeExtensions.launch-new-instance
     gnomeExtensions.pop-shell
     gnomeExtensions.tiling-assistant
+
+    # Chat
+    element-desktop
+    discord
 
     # Cloud Computing:
     oci-cli

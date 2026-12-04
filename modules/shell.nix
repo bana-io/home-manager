@@ -19,6 +19,7 @@
       # paste = "xclip -o -selection clipboard";
       copy = "wl-copy --type 'text/plain;charset=utf-8'";
 
+      # TODO: Remove these.
       sudoroot = "sudo --preserve-env=\"$(env|cut -f1 -d=|tr '\n' ,)\" env ";
       suroot = "sudo --preserve-env=\"$(env|cut -f1 -d=|tr '\n' ,)\" su --preserve-environment";
 
@@ -55,12 +56,14 @@
       path = "${config.home.homeDirectory}/.zsh_history";
       save = 1000000000;
 
-      # # TODO: Change this back to `false`.
-      # share = true;
+      share = false;
       size = 1000000000;
     };
     initContent = ''
       [ -f "''${HOME}/.cargo/env" ] && . "''${HOME}/.cargo/env"
+      export CC="ccache gcc"
+      export CXX="ccache g++"
+      export SSLKEYLOGFILE="''${HOME}/linux/ssl/ssl-key-log-file.log"
     '';
     # initContent = ''
     #   source ${pkgs.nix-index}/etc/profile.d/command-not-found.sh
@@ -91,10 +94,10 @@
       #   min_time = 32000;
       #   show_notifications = true;
       # };
-      # Use `${custom.local_ipv4}` instead.
       localip = {
-        ssh_only = false;
+        ssh_only = true;
         format = "@[$localipv4](bold red)";
+        # Use `${custom.local_ipv4}` instead, when this is disabled.
         disabled = true;
       };
       username = {
@@ -117,32 +120,32 @@
         symbol = " ";
         # style = 'bold green';
       };
-      custom.local_ipv4 = {
-        command = ''
-          ipv4_address=''$(hostname -I | awk '{print ''$1}')
-          hostname_hash="$(echo "''$HOSTNAME" | md5sum | awk '{print ''$1}')"
-          colors=( 1 2 3 4 5 6 7 )
-          # Convert into a positive integer.
-          color_index=''$(( 0x''$hostname_hash % ''${#colors[@]} ))
-          if [[ ''$color_index -lt 0 ]]; then
-            color_index=''$(( -''$color_index ))
-          fi
-          color=''${colors[''$color_index]}
-          printf '\033[38;5;%sm%s\033[0m' "$color" "$ipv4_address"
-        '';
-        shell = [
-          "bash"
-          "--noprofile"
-          "--norc"
-        ];
-        when = true;
-        unsafe_no_escape = true;
-        format = "[$output](bold)";
-        # format = "[$output](bold bg:white)";
-        # format = "\$all\@[$output](bold)\$directory";
-      };
-      format = "$all $fill \${custom.local_ipv4} $line_break$character";
-      # format = "$all\${custom.local_ipv4} $directory$status$character";
+      # custom.local_ipv4 = {
+      #   command = ''
+      #     ipv4_address=''$(hostname -I | awk '{print ''$1}')
+      #     hostname_hash="$(echo "''$HOSTNAME" | md5sum | awk '{print ''$1}')"
+      #     colors=( 1 2 3 4 5 6 7 )
+      #     # Convert into a positive integer.
+      #     color_index=''$(( 0x''$hostname_hash % ''${#colors[@]} ))
+      #     if [[ ''$color_index -lt 0 ]]; then
+      #       color_index=''$(( -''$color_index ))
+      #     fi
+      #     color=''${colors[''$color_index]}
+      #     printf '\033[38;5;%sm%s\033[0m' "$color" "$ipv4_address"
+      #   '';
+      #   shell = [
+      #     "bash"
+      #     "--noprofile"
+      #     "--norc"
+      #   ];
+      #   when = true;
+      #   unsafe_no_escape = true;
+      #   format = "[$output](bold)";
+      #   # format = "[$output](bold bg:white)";
+      #   # format = "\$all\@[$output](bold)\$directory";
+      # };
+      # format = "$all $fill \${custom.local_ipv4} $line_break$character";
+      # # format = "$all\${custom.local_ipv4} $directory$status$character";
     };
   };
 
