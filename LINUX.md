@@ -15,7 +15,6 @@ sudo grubby --update-kernel=/boot/vmlinuz-7.3.6-300.hdmi21_dev_144Hz.fc45.x86_64
 echo 'Defaults    secure_path = /home/ubuntu/.nix-profile/bin:/home/mbana/.nix-profile/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/var/lib/snapd/snap/bin' | sudo tee /etc/sudoers.d/nix-path
 echo -e "$(whoami) ALL=(ALL) NOPASSWD:ALL\n" | sudo tee -a /etc/sudoers.d/99-$(whoami)
 echo -e "mbana ALL=(ALL) NOPASSWD:ALL\n" | sudo tee -a /etc/sudoers.d/99-mbana
-echo -e "bana-io ALL=(ALL) NOPASSWD:ALL\n" | sudo tee -a /etc/sudoers.d/99-bana-io
 ```
 
 ```sh
@@ -29,6 +28,12 @@ sudo sysctl --system
 # Setup the `groups` and add user to the group.
 echo kvm libvirt wireshark docker dialout | xargs -n 1 sudo groupadd || echo 'group already exists'
 sudo usermod --append --groups kvm,libvirt,wireshark,docker,dialout "$(whoami)"
+# # Wireshark
+# sudo cp $(readlink -f ~/.nix-profile/bin/dumpcap) ~/.local/bin/dumpcap
+# sudo chown root:wireshark ~/.local/bin/dumpcap
+# sudo chmod 750 ~/.local/bin/dumpcap
+# sudo setcap cap_net_raw,cap_net_admin=ep ~/.local/bin/dumpcap
+# # sudo setcap cap_net_raw,cap_net_admin+eip ~/.local/bin/dumpcap
 ```
 
 IPv4 and IPv6 forwarding:

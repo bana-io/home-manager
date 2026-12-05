@@ -4,16 +4,16 @@ Nix Home Manager configuration, see <https://nix-community.github.io/home-manage
 
 ## Install Nix and setup Home Manager
 
-Ubuntu:
+### Ubuntu
 
 ```sh
-sudo apt update -y && sudo apt install -y curl git dconf-service
+sudo apt update -y && sudo apt install -y curl git dconf-service zsh
 sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install) --daemon
 # Restart shell, reboot, logout an log back in or start a new shell.
 exit
 ```
 
-Fedora:
+### Fedora
 
 ```sh
 sudo dnf reinstall -y nix nix-daemon zsh git
@@ -22,7 +22,7 @@ sudo systemctl start --now nix-daemon.service
 # Restart shell, reboot, logout an log back in or start a new shell.
 ```
 
-Generic:
+### Generic
 
 ```sh
 install -D <(printf '%s\n' "experimental-features = nix-command flakes") ~/.config/nix/nix.conf
@@ -37,7 +37,8 @@ nix-channel --add https://github.com/nix-community/comma/archive/master.tar.gz c
 nix-channel --update
 sudo systemctl restart nix-daemon.service
 git clone https://github.com/bana-io/home-manager.git ~/.config/home-manager
-nix run home-manager/master -- switch
+# Remove `HM_SKIP_FONTS=1` if you are installing in a desktop environment.
+HM_SKIP_FONTS=1 nix run home-manager/master -- switch
 sudo chsh --shell /usr/bin/zsh $(whoami)
 ```
 
@@ -63,7 +64,6 @@ echo '. "${HOME}/.cargo/env"' | tee -a ~/.zprofile
 Replace `ATUIN_KEY` below with an actual valid key, and the reason we install latest `atuin` is because the Nix package trials the official one by at least 3 months:
 
 ```sh
-curl --proto '=https' --tlsv1.2 -LsSf https://github.com/atuinsh/atuin/releases/download/v18.26.0/atuin-installer.sh | sh
 atuin login --username 'mbana' --key="${ATUIN_KEY}"
 atuin sync
 ```

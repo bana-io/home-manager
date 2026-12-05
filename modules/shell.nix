@@ -1,4 +1,5 @@
 {
+  lib,
   config,
   pkgs,
   ...
@@ -62,13 +63,17 @@
     };
     initContent = ''
       [ -f "''${HOME}/.cargo/env" ] && . "''${HOME}/.cargo/env"
-      [ -f "''${HOME}/.atuin/bin/env" ] && . "''${HOME}/.atuin/bin/env"
+      # TODO: Remove below.
+      # [ -f "''${HOME}/.atuin/bin/env" ] && . "''${HOME}/.atuin/bin/env"
       export CC="ccache gcc"
       export CXX="ccache g++"
       export SSLKEYLOGFILE="''${HOME}/linux/ssl/ssl-key-log-file.log"
       # Taken from https://fedoraproject.org/wiki/Debuginfod:
       export DEBUGINFOD_PROGRESS=1
       export DEBUGINFOD_VERBOSE=1
+
+      # Move ~/.nix-profile/bin to the end of PATH
+      path=(''${path:#''${HOME}/.nix-profile/bin} "''${HOME}/.nix-profile/bin")
     '';
     # initContent = ''
     #   source ${pkgs.nix-index}/etc/profile.d/command-not-found.sh
@@ -77,6 +82,9 @@
       EDITOR = "code --wait --new-window";
       VISUAL = "code --wait --new-window";
     };
+    # profileExtra = lib.optionalString (config.home.sessionPath != [ ]) ''
+    #   export PATH="$PATH''${PATH:+:}${lib.concatStringsSep ":" config.home.sessionPath}"
+    # '';
   };
 
   programs.starship = {
@@ -156,11 +164,41 @@
 
   programs.atuin = {
     enable = true;
+    # package = pkgsUnstable.atuin;
     enableZshIntegration = true;
     flags = [ "--disable-up-arrow" ]; # or --disable-ctrl-r
     settings = {
+      dialect = "uk";
       auto_sync = true;
-      sync_frequency = "1m";
+      sync_frequency = "0";
+      # search_mode = "daemon-fuzzy";
+      "output" = {
+        enabled = true;
+        max_output_size = "128MB";
+        max_disk_usage = "unlimited";
+        "sync" = true;
+      };
+      "daemon" = {
+        enabled = true;
+        autostart = true;
+        sync_frequency = "0";
+      };
+      "pty_proxy" = {
+        enabled = true;
+      };
+      ai = {
+        enabled = true;
+        model = "meta.llama-3.3-70b-instruct";
+        endpoint = "http://oci.bana.io:8080";
+      };
+      ai.opening = {
+        send_cwd = true;
+        send_last_command = true;
+      };
+    };
+    daemon = {
+      enable = true;
+      logLevel = "debug";
     };
   };
 

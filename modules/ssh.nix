@@ -5,6 +5,9 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
+    "includes" = [
+      "~/.ssh/config.d/*"
+    ];
     settings = {
       "*" = {
         IdentityFile = "~/.ssh/id_ed25519";

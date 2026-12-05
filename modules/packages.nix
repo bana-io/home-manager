@@ -5,6 +5,7 @@
 }:
 let
   pkgsUnstable = import <nixpkgs-unstable> { inherit (config.nixpkgs) config; };
+  skipFonts = builtins.getEnv "HM_SKIP_FONTS" == "1";
   # Workaround for vendored libbpf-sys 1.5.0 shadowing <linux/types.h> without
   # __u128/__s128, which breaks compilation against newer Linux aarch64 headers
   # (asm/sigcontext.h, asm/ptrace.h).
@@ -157,13 +158,13 @@ in
     gping
     mtr
     iftop
-    # Wireshark
-    wireshark # builds as wireshark-qt and includes bin/androiddump
-    android-tools # provides adb, required by androiddump
-    # wireshark-cli
     sshpass
     tailscale
     pkgsUnstable.ptcpdump
+    android-tools # provides adb, required by androiddump
+    # Wireshark doesn't work with home-manager it seems because of setcap. It seems somewhere in the build `.dumpcap-wrapped` is being hardcoded as a path, but the path is not correct when installed via home-manager. So for now, I will just install `wireshark` via `dnf`/`apt`.
+    # wireshark # builds as wireshark-qt and includes bin/androiddump
+    # wireshark-cli
 
     rs-tftpd
 
@@ -201,18 +202,6 @@ in
 
     # AI tools:
     # claude-code
-
-    # Fonts:
-    iosevka
-    fira
-    fira-sans
-    # fira-sans # included by `google-fonts`
-    # google-fonts
-    cascadia-code
-    corefonts
-    vista-fonts
-    # wineWow64Packages.fonts
-    hanken-grotesk
 
     # Terminal:
     # wezterm
@@ -252,5 +241,17 @@ in
       azure-cli-extensions.serial-console
       azure-cli-extensions.ssh
     ])
+  ] ++ lib.optionals (!skipFonts) [
+    # Fonts:
+    iosevka
+    fira
+    fira-sans
+    # fira-sans # included by `google-fonts`
+    # google-fonts
+    cascadia-code
+    corefonts
+    vista-fonts
+    # wineWow64Packages.fonts
+    hanken-grotesk
   ];
 }
