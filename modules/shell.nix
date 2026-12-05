@@ -20,12 +20,13 @@
       copy = "wl-copy --type 'text/plain;charset=utf-8'";
 
       # TODO: Remove these.
-      sudoroot = "sudo --preserve-env=\"$(env|cut -f1 -d=|tr '\n' ,)\" env ";
-      suroot = "sudo --preserve-env=\"$(env|cut -f1 -d=|tr '\n' ,)\" su --preserve-environment";
+      #sudoroot = "sudo --preserve-env=\"$(env|cut -f1 -d=|tr '\n' ,)\" env ";
+      #suroot = "sudo --preserve-env=\"$(env|cut -f1 -d=|tr '\n' ,)\" su --preserve-environment";
 
       ip = "ip --color";
       ls = "ls --color=auto";
       ll = "ls -alh --color=auto -t";
+      eza = "eza --group-directories-first --sort modified --icons --hyperlink --octal-permissions --long  --reverse --show-symlinks --time-style=long-iso";
       grep = "grep --color=auto";
       fd = "fd --no-ignore-vcs --hidden --no-ignore --absolute-path --exclude /proc --exclude /sys";
       rg = "rg --no-ignore-vcs --hidden --pcre2 --glob '!{/proc,/sys}'";
@@ -61,9 +62,13 @@
     };
     initContent = ''
       [ -f "''${HOME}/.cargo/env" ] && . "''${HOME}/.cargo/env"
+      [ -f "''${HOME}/.atuin/bin/env" ] && . "''${HOME}/.atuin/bin/env"
       export CC="ccache gcc"
       export CXX="ccache g++"
       export SSLKEYLOGFILE="''${HOME}/linux/ssl/ssl-key-log-file.log"
+      # Taken from https://fedoraproject.org/wiki/Debuginfod:
+      export DEBUGINFOD_PROGRESS=1
+      export DEBUGINFOD_VERBOSE=1
     '';
     # initContent = ''
     #   source ${pkgs.nix-index}/etc/profile.d/command-not-found.sh

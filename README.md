@@ -38,7 +38,7 @@ nix-channel --update
 sudo systemctl restart nix-daemon.service
 git clone https://github.com/bana-io/home-manager.git ~/.config/home-manager
 nix run home-manager/master -- switch
-sudo chsh --shell $(which zsh) $(whoami)
+sudo chsh --shell /usr/bin/zsh $(whoami)
 ```
 
 <!-- ```sh
@@ -60,9 +60,10 @@ echo '. "${HOME}/.cargo/env"' | tee -a ~/.zprofile
 
 ## History
 
-Replace `ATUIN_KEY` below with an actual valid key:
+Replace `ATUIN_KEY` below with an actual valid key, and the reason we install latest `atuin` is because the Nix package trials the official one by at least 3 months:
 
 ```sh
+curl --proto '=https' --tlsv1.2 -LsSf https://github.com/atuinsh/atuin/releases/download/v18.26.0/atuin-installer.sh | sh
 atuin login --username 'mbana' --key="${ATUIN_KEY}"
 atuin sync
 ```

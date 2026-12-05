@@ -92,7 +92,7 @@ in
     zoxide
     delta
     lsd
-    atuin
+    pkgsUnstable.atuin
     hexyl
     difftastic
     tealdeer
@@ -163,6 +163,7 @@ in
     # wireshark-cli
     sshpass
     tailscale
+    pkgsUnstable.ptcpdump
 
     rs-tftpd
 
@@ -242,5 +243,14 @@ in
 
     # Cloud Computing:
     oci-cli
+    (azure-cli.withExtensions [
+      azure-cli-extensions.support
+      azure-cli-extensions.account
+      azure-cli-extensions.self-help
+      azure-cli-extensions.subscription
+      azure-cli-extensions.desktopvirtualization
+      azure-cli-extensions.serial-console
+      azure-cli-extensions.ssh
+    ])
   ];
 }

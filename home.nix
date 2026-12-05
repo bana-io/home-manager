@@ -1,6 +1,7 @@
 #inputs@{
 {
   lib,
+  config,
   # self,
   # nixpkgs,
   # nixpkgs-unstable,
@@ -42,26 +43,21 @@
   home.backupFileExtension = "bak";
 
   home.file = {
-    ".local/bin/ptyxis" = {
-      source = ./bin/linux/ptyxis.sh;
-      executable = true;
-    };
-    ".config/ghostty/config.ghostty".source = ./dotfiles/.config/ghostty/config.ghostty;
-    ".config/ccache/ccache.conf".source = ./dotfiles/.config/ccache/ccache.conf;
-    ".config/tio/config".source = ./dotfiles/.config/tio/config;
-    ".tmux.conf".source = ./dotfiles/.tmux.conf;
-    ".gdbinit".source = ./dotfiles/.gdbinit;
+    ".local/bin/ptyxis".source = config.lib.file.mkOutOfStoreSymlink ./bin/linux/ptyxis.sh;
+    ".config/ghostty/config.ghostty".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.config/ghostty/config.ghostty;
+    ".config/ccache/ccache.conf".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.config/ccache/ccache.conf;
+    ".config/tio/config".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.config/tio/config;
+    ".tmux.conf".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.tmux.conf;
+    ".gdbinit".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.gdbinit;
     # Will allow us to install global npm packages without sudo and without polluting the Nix store, and also to have a consistent location for npm global packages across different machines. E.g., `npm install --global @openai/codex` will install it to `~/.npm-global/bin`.
-    ".npmrc".source = ./dotfiles/.npmrc;
-
-    # AI Tools:
+    ".npmrc".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.npmrc;
 
     # Antigravity by Google.
     # # https://antigravity.google/docs/settings/
-    # ".gemini/antigravity-cli/settings.json".source = ./dotfiles/.gemini/antigravity-cli/settings.json;
+    # ".gemini/antigravity-cli/settings.json".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.gemini/antigravity-cli/settings.json;
     # See: https://antigravity.google/docs/cli/commands/agents/#creating-custom-agents
-    ".gemini/config/agents/code-reviewer.md".source = ./dotfiles/.gemini/config/agents/code-reviewer.md;
-    ".gemini/config/agents/tester.md".source = ./dotfiles/.gemini/config/agents/tester.md;
+    # ".gemini/config/agents/code-reviewer.md".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.gemini/config/agents/code-reviewer.md;
+    # ".gemini/config/agents/tester.md".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.gemini/config/agents/tester.md;
   };
   home.sessionVariables = {
     EDITOR = "code --wait --new-window";

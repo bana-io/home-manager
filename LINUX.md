@@ -2,6 +2,12 @@
 
 Commands to run before/after setting Home Manager.
 
+## `grub` / `grubby` Configuration on Fedora
+
+```sh
+sudo grubby --update-kernel=/boot/vmlinuz-7.3.6-300.hdmi21_dev_144Hz.fc45.x86_64 --args='nosplash sysrq_always_enabled=1 i915.enable_psr=0 xe.enable_psr=0 i915.enable_fbc=0 intel_idle.max_cstate=1'
+```
+
 ## Get and Configure
 
 ```sh
@@ -14,10 +20,10 @@ echo -e "bana-io ALL=(ALL) NOPASSWD:ALL\n" | sudo tee -a /etc/sudoers.d/99-bana-
 
 ```sh
 # Allow running `dmesg` as normal user, i.e., not root.
-echo 'kernel.dmesg_restrict = 0' | sudo tee -a /etc/sysctl.d/100-kernel.conf
-echo 'kernel.sysrq = 1' | sudo tee -a /etc/sysctl.d/100-kernel.conf
+echo 'kernel.dmesg_restrict = 0' | sudo tee -a /etc/sysctl.d/999-kernel.conf
+echo 'kernel.sysrq = 1' | sudo tee -a /etc/sysctl.d/999-kernel.conf
 # For VSCode.
-echo 'fs.inotify.max_user_watches = 524288' | sudo tee -a /etc/sysctl.d/100-fs.conf
+echo 'fs.inotify.max_user_watches = 524288' | sudo tee -a /etc/sysctl.d/999-fs.conf
 # Refresh settings
 sudo sysctl --system
 # Setup the `groups` and add user to the group.
@@ -29,7 +35,7 @@ IPv4 and IPv6 forwarding:
 
 ```sh
 # Create a drop-in configuration file
-sudo tee /etc/sysctl.d/100-ip-forward.conf <<'EOF'
+sudo tee /etc/sysctl.d/999-ip-forward.conf <<'EOF'
 # Enable IPv4 packet forwarding
 net.ipv4.ip_forward = 1
 # Enable IPv6 packet forwarding
@@ -43,12 +49,12 @@ If you want to disable IPv6:
 
 ```sh
 # Disable IPv6
-echo 'net.ipv6.conf.all.disable_ipv6 = 1' | sudo tee -a /etc/sysctl.d/100-ipv6.conf
-echo 'net.ipv6.conf.default.disable_ipv6 = 1' | sudo tee -a /etc/sysctl.d/100-ipv6.conf
-echo 'net.ipv6.conf.lo.disable_ipv6 = 1' | sudo tee -a /etc/sysctl.d/100-ipv6.conf
+echo 'net.ipv6.conf.all.disable_ipv6 = 1' | sudo tee -a /etc/sysctl.d/999-ipv6.conf
+echo 'net.ipv6.conf.default.disable_ipv6 = 1' | sudo tee -a /etc/sysctl.d/999-ipv6.conf
+echo 'net.ipv6.conf.lo.disable_ipv6 = 1' | sudo tee -a /etc/sysctl.d/999-ipv6.conf
 ```
 
-## Post Install / Quality of Life
+## Post Install / Quality of Life on Ubuntu
 
 ```sh
 # Remove/Disable unattended upgrades.
@@ -92,7 +98,7 @@ rm -frv ~/snap
 
 ```sh
 sudo apt install debuginfod gdb llvm lldb
-echo 'kernel.randomize_va_space = 0' | sudo tee -a /etc/sysctl.d/100-kernel.conf
+echo 'kernel.randomize_va_space = 0' | sudo tee -a /etc/sysctl.d/999-kernel.conf
 echo 'unqualified-search-registries = ["docker.io"]' | sudo tee -a /etc/containers/registries.conf.d/10-unqualified-search-registries.conf
 ```
 
