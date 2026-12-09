@@ -1,5 +1,11 @@
 # `LINUX`
 
+<!-- install -D <(printf '%s\n' "
+experimental-features = nix-command flakes
+max-jobs = 8
+cores = 4
+") ~/.config/nix/nix.conf -->
+
 Commands to run before/after setting Home Manager.
 
 ## `grub` / `grubby` Configuration on Fedora

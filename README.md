@@ -2,7 +2,7 @@
 
 Nix Home Manager configuration, see <https://nix-community.github.io/home-manager>.
 
-## Install Nix and setup Home Manager
+## Install Nix
 
 ### Ubuntu
 
@@ -22,33 +22,17 @@ sudo systemctl start --now nix-daemon.service
 # Restart shell, reboot, logout an log back in or start a new shell.
 ```
 
-### Generic
+## Install and/or Configure `home-manager`
 
 ```sh
 install -D <(printf '%s\n' "experimental-features = nix-command flakes") ~/.config/nix/nix.conf
-install -D <(printf '%s\n' "{
-  allowUnfree = true;
-}") ~/.config/nixpkgs/config.nix
-nix-channel --add https://nixos.org/channels/nixos-unstable nixpkgs
-nix-channel --add https://nixos.org/channels/nixpkgs-unstable nixpkgs-unstable
-nix-channel --add https://github.com/nix-community/home-manager/archive/master.tar.gz home-manager
-nix-channel --add https://github.com/nix-community/nix-index-database/archive/master.tar.gz nix-index-database
-nix-channel --add https://github.com/nix-community/comma/archive/master.tar.gz comma
-nix-channel --update
+echo "trusted-users = root @wheel" | sudo tee -a /etc/nix/nix.conf
 sudo systemctl restart nix-daemon.service
 git clone https://github.com/bana-io/home-manager.git ~/.config/home-manager
 # Remove `HM_SKIP_FONTS=1` if you are installing in a desktop environment.
-HM_SKIP_FONTS=1 nix run home-manager/master -- switch
+HM_SKIP_FONTS=1 nix run home-manager/master -- init --switch
 sudo chsh --shell /usr/bin/zsh $(whoami)
 ```
-
-<!-- ```sh
-install -D <(printf '%s\n' "experimental-features = nix-command flakes") ~/.config/nix/nix.conf
-sudo systemctl restart nix-daemon.service
-git clone https://github.com/bana-io/home-manager.git ~/.config/home-manager
-nix run home-manager/master -- init --switch
-sudo chsh --shell $(which zsh) $(whoami)
-``` -->
 
 Then start a new shell or optionally just reboot.
 

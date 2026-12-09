@@ -1,10 +1,14 @@
 {
   pkgs,
   config,
+  inputs,
   ...
 }:
 let
-  pkgsUnstable = import <nixpkgs-unstable> { inherit (config.nixpkgs) config; };
+  pkgsUnstable = import inputs.nixpkgs-unstable {
+    inherit (pkgs.stdenv.hostPlatform) system;
+    inherit (config.nixpkgs) config;
+  };
   skipFonts = builtins.getEnv "HM_SKIP_FONTS" == "1";
   # Workaround for vendored libbpf-sys 1.5.0 shadowing <linux/types.h> without
   # __u128/__s128, which breaks compilation against newer Linux aarch64 headers
@@ -34,224 +38,240 @@ in
     android_sdk.accept_license = true;
   };
 
-  home.packages = with pkgs; [
-    zsh
-    zsh-autosuggestions
-    zsh-syntax-highlighting
-    zsh-history-substring-search
-    zsh-fast-syntax-highlighting
+  # home.packages = [
+  #   inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+  # ];
 
-    shfmt
-    shellcheck
-    asciinema
-    git
-    tmux
-    zellij
+  home.packages =
+    with pkgs;
+    [
+      zsh
+      zsh-autosuggestions
+      zsh-syntax-highlighting
+      zsh-history-substring-search
+      zsh-fast-syntax-highlighting
 
-    vim
-    neovim
-    micro
-    fresh-editor
+      shfmt
+      shellcheck
+      asciinema
+      git
 
-    coreutils
-    findutils
-    # binutils # conflicts with `clang` because both provide `ld.gold`.
-    moreutils
-    plocate
-    # gnupg
-    curl
-    wget
-    watch
-    rclone
-    rsync
-    restic
+      age
+      age-plugin-yubikey
 
-    # Nix stuff:
-    nix-zsh-completions
-    statix
-    nix-diff
-    nixfmt
-    nil
-    dconf2nix
-    # nix-locate
-    # nix-index
-    # comma
+      tmux
+      zellij
 
-    # Rust tools/stuff:
-    # https://zaiste.net/posts/shell-commands-rust/
-    bat
-    fd
-    procs
-    sd
-    dust
-    starship
-    ripgrep
-    tokei
-    hyperfine
-    bandwhich
-    grex
-    zoxide
-    delta
-    lsd
-    pkgsUnstable.atuin
-    hexyl
-    difftastic
-    tealdeer
-    duf
-    watchexec
-    just
-    hgrep
-    eza
+      vim
+      neovim
+      micro
+      fresh-editor
 
-    go
-    gopls
-    gofumpt
-    delve
-    golangci-lint
+      coreutils
+      findutils
+      # binutils # conflicts with `clang` because both provide `ld.gold`.
+      moreutils
+      plocate
+      # gnupg
+      curl
+      wget
+      watch
+      rclone
+      rsync
+      restic
 
-    nodejs
-    # rustc
-    # cargo
-    # python3
+      # Nix stuff:
+      nix-zsh-completions
+      statix
+      nix-diff
+      nixfmt
+      nil
+      dconf2nix
+      # nix-locate
+      # nix-index
+      # comma
+      nixfmt-tree
 
-    # Compiler cache
-    ccache
+      # Rust tools/stuff:
+      # https://zaiste.net/posts/shell-commands-rust/
+      bat
+      fd
+      procs
+      sd
+      dust
+      starship
+      ripgrep
+      tokei
+      hyperfine
+      bandwhich
+      grex
+      zoxide
+      delta
+      lsd
+      pkgsUnstable.atuin
+      hexyl
+      difftastic
+      tealdeer
+      duf
+      watchexec
+      just
+      hgrep
+      eza
 
-    # Kubernetes:
-    kubectl
-    kubernetes-helm
-    kind
-    k9s
-    stern
-    # docker-compose
+      go
+      gopls
+      gofumpt
+      delve
+      golangci-lint
 
-    sqlite
+      nodejs
+      # rustc
+      # cargo
+      # python3
 
-    gdb
-    valgrind
-    # lldb
-    # llvm
-    # clang
-    strace
+      # Compiler cache
+      ccache
 
-    jq
-    yq
+      # Kubernetes:
+      kubectl
+      kubernetes-helm
+      kind
+      k9s
+      stern
+      # docker-compose
 
-    bottom
-    pstree
-    tree
-    htop
-    btop
-    # glances
-    powertop
+      sqlite
 
-    # Networking stuff:
-    nmap
-    arp-scan
-    tcpdump
-    socat
-    netcat
-    traceroute
-    # tshark # alias for wireshark-cli; conflicts with `wireshark` (which already includes `tshark`)
-    dnsutils
-    unixtools.netstat
-    gping
-    mtr
-    iftop
-    sshpass
-    tailscale
-    pkgsUnstable.ptcpdump
-    android-tools # provides adb, required by androiddump
-    # Wireshark doesn't work with home-manager it seems because of setcap. It seems somewhere in the build `.dumpcap-wrapped` is being hardcoded as a path, but the path is not correct when installed via home-manager. So for now, I will just install `wireshark` via `dnf`/`apt`.
-    # wireshark # builds as wireshark-qt and includes bin/androiddump
-    # wireshark-cli
+      gdb
+      valgrind
+      # lldb
+      # llvm
+      # clang
+      strace
 
-    rs-tftpd
+      jq
+      yq
 
-    # System information tools:
-    screenfetch
-    fastfetch
+      bottom
+      pstree
+      tree
+      htop
+      btop
+      # glances
+      powertop
 
-    # Comrpession tools:
-    zip
-    unzip
-    p7zip
-    xz
-    lz4
-    zstd
-    gzip
-    bzip2
+      # Networking stuff:
+      nmap
+      arp-scan
+      tcpdump
+      socat
+      netcat
+      traceroute
+      # tshark # alias for wireshark-cli; conflicts with `wireshark` (which already includes `tshark`)
+      dnsutils
+      unixtools.netstat
+      gping
+      mtr
+      iftop
+      sshpass
+      tailscale
+      pkgsUnstable.ptcpdump
+      android-tools # provides adb, required by androiddump
+      # Wireshark doesn't work with home-manager it seems because of setcap. It seems somewhere in the build `.dumpcap-wrapped` is being hardcoded as a path, but the path is not correct when installed via home-manager. So for now, I will just install `wireshark` via `dnf`/`apt`.
+      # wireshark # builds as wireshark-qt and includes bin/androiddump
+      # wireshark-cli
 
-    # eBPF tools:
-    bpf-linker
-    bpftrace
-    bpftools
-    bpfmon
-    bpftop
-    bpftune
-    libbpf
-    bcc
-    pwru
+      rs-tftpd
 
-    # Git:
-    gh
+      # System information tools:
+      screenfetch
+      fastfetch
 
-    # For https://blog.bana.io, otherwise we get the below error:
-    # `WARN  Module "github.com/CaiJimmy/hugo-theme-stack/v4" is not compatible with this Hugo version: Min 0.157.0 extended; run "hugo mod graph" for more information.`
-    pkgsUnstable.hugo
+      # Comrpession tools:
+      zip
+      unzip
+      p7zip
+      xz
+      lz4
+      zstd
+      gzip
+      bzip2
 
-    # AI tools:
-    # claude-code
+      # eBPF tools:
+      bpf-linker
+      bpftrace
+      bpftools
+      bpfmon
+      bpftop
+      bpftune
+      libbpf
+      bcc
+      pwru
 
-    # Terminal:
-    # wezterm
-    tio
-    wl-clipboard
-    ghostty
+      # Git:
+      gh
 
-    # # Window manager:
-    # hyprland
+      # For https://blog.bana.io, otherwise we get the below error:
+      # `WARN  Module "github.com/CaiJimmy/hugo-theme-stack/v4" is not compatible with this Hugo version: Min 0.157.0 extended; run "hugo mod graph" for more information.`
+      pkgsUnstable.hugo
 
-    # Android:
-    # android-tools
-    # androidsdk
-    # androidenv.androidPkgs.tools
-    # androidenv.androidPkgs.ndk-bundle
-    # androidenv.androidPkgs.androidsdk
-    # androidenv.androidPkgs.platform-tools
+      # AI tools:
+      # claude-code
 
-    gnomeExtensions.dash-to-dock
-    gnomeExtensions.appindicator
-    gnomeExtensions.launch-new-instance
-    gnomeExtensions.pop-shell
-    gnomeExtensions.tiling-assistant
+      # Terminal:
+      # wezterm
+      tio
+      wl-clipboard
+      ghostty
 
-    # Chat
-    element-desktop
-    discord
+      # Android:
+      # android-tools
+      # androidsdk
+      # androidenv.androidPkgs.tools
+      # androidenv.androidPkgs.ndk-bundle
+      # androidenv.androidPkgs.androidsdk
+      # androidenv.androidPkgs.platform-tools
 
-    # Cloud Computing:
-    oci-cli
-    (azure-cli.withExtensions [
-      azure-cli-extensions.support
-      azure-cli-extensions.account
-      azure-cli-extensions.self-help
-      azure-cli-extensions.subscription
-      azure-cli-extensions.desktopvirtualization
-      azure-cli-extensions.serial-console
-      azure-cli-extensions.ssh
-    ])
-  ] ++ lib.optionals (!skipFonts) [
-    # Fonts:
-    iosevka
-    fira
-    fira-sans
-    # fira-sans # included by `google-fonts`
-    # google-fonts
-    cascadia-code
-    corefonts
-    vista-fonts
-    # wineWow64Packages.fonts
-    hanken-grotesk
-  ];
+      gnomeExtensions.dash-to-dock
+      gnomeExtensions.appindicator
+      gnomeExtensions.launch-new-instance
+      gnomeExtensions.pop-shell
+      gnomeExtensions.tiling-assistant
+
+      # Chat
+      element-desktop
+      discord
+
+      # Cloud Computing:
+      oci-cli
+      (azure-cli.withExtensions [
+        azure-cli-extensions.support
+        azure-cli-extensions.account
+        azure-cli-extensions.self-help
+        azure-cli-extensions.subscription
+        azure-cli-extensions.desktopvirtualization
+        azure-cli-extensions.serial-console
+        azure-cli-extensions.ssh
+      ])
+    ]
+    ++ lib.optionals (!skipFonts) [
+      # Fonts:
+      iosevka
+      fira
+      fira-sans
+      # fira-sans # included by `google-fonts`
+      # google-fonts
+      cascadia-code
+      corefonts
+      vista-fonts
+      # wineWow64Packages.fonts
+      hanken-grotesk
+
+      # # Window manager:
+      # hyprland
+      # wofi swaybg wlsunset wl-clipboard hyprland
+    ]
+    ++ [
+      inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
 }

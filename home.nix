@@ -1,53 +1,55 @@
 #inputs@{
 {
+  pkgs,
   lib,
   config,
+  inputs,
   ...
 }:
+let
+  link = config.lib.file.mkOutOfStoreSymlink;
+in
 {
-  # Assuming that `./modules/` only contains files, the below imports all `*.nix` files in that directory.
+  # Assuming that `./modules/` contains files, the below imports all `*.nix` files in that directory.
   imports = lib.pipe (builtins.readDir ./modules) [
     (lib.filterAttrs (name: type: type == "regular" && lib.hasSuffix ".nix" name))
     builtins.attrNames
     (map (fn: ./modules/${fn}))
   ];
 
-  # Home Manager needs a bit of information about you and the paths it should
-  # manage.
-  home.username = builtins.getEnv "USER";
-  home.homeDirectory = builtins.getEnv "HOME";
-  # This value determines the Home Manager release that your
-  # configuration is compatible with. This helps avoid breakage
-  # when a new Home Manager release introduces backwards
-  # incompatible changes.
-  #
-  # You can update Home Manager without changing this value. See
-  # the Home Manager release notes for a list of state version
-  # changes in each release.
+  home.username = "mbana";
+  home.homeDirectory = "/home/mbana";
   home.stateVersion = "26.11";
-  # home.backupFileExtension = "bak-${toString builtins.currentTime}";
+  # home.backupFileExtension = "bak.${toString inputs.self.lastModifiedDate}";
   home.backupFileExtension = "bak";
   home.file = {
-    ".local/bin/ptyxis".source = config.lib.file.mkOutOfStoreSymlink ./bin/linux/ptyxis.sh;
-    ".config/ghostty/config.ghostty".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.config/ghostty/config.ghostty;
-    ".config/ccache/ccache.conf".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.config/ccache/ccache.conf;
-    ".config/tio/config".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.config/tio/config;
-    ".tmux.conf".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.tmux.conf;
-    ".gdbinit".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.gdbinit;
+    ".local/bin/ptyxis".source = link ./dotfiles/bin/linux/ptyxis.sh;
+    ".config/ghostty/config.ghostty".source = link ./dotfiles/.config/ghostty/config.ghostty;
+    ".config/ccache/ccache.conf".source = link ./dotfiles/.config/ccache/ccache.conf;
+    ".config/tio/config".source = link ./dotfiles/.config/tio/config;
+    ".config/gh/config.yml".source = link ./dotfiles/.config/gh/config.yml;
+    ".config/containers/registries.conf".source = link ./dotfiles/.config/containers/registries.conf;
+    ".tmux.conf".source = link ./dotfiles/.tmux.conf;
+    ".gdbinit".source = link ./dotfiles/.gdbinit;
     # Will allow us to install global npm packages without sudo and without polluting the Nix store, and also to have a consistent location for npm global packages across different machines. E.g., `npm install --global @openai/codex` will install it to `~/.npm-global/bin`.
-    ".npmrc".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.npmrc;
+    ".npmrc".source = link ./dotfiles/.npmrc;
+    # Don't worry, my actual private key is not in this repo. This is just a placeholder for the actual private key that I have on my machine.
     ".ssh/config.d" = {
       recursive = true;
-      # source = ./dotfiles/.ssh/config.d;
-      source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.ssh/config.d;
+      source = link ./dotfiles/.ssh/config.d;
     };
+    # Do not worry, we do actually store the secrets unencrypted in the repository.
+    ".ssh/id_mldsa44_ed25519.pub".source = link "./dotfiles/.ssh/id_mldsa44_ed25519.pub";
+    ".ssh/id_ed25519.pub".source = link "./dotfiles/.ssh/id_ed25519.pub";
+    ".ssh/id_ed25519-mohamed.omar.bana@gmail.com.pub".source = link "./dotfiles/.ssh/id_ed25519-mohamed.omar.bana@gmail.com.pub";
+    # ".local/share/atuin/key".source = link ./dotfiles/.local/share/atuin/key;
 
     # Antigravity by Google.
     # # https://antigravity.google/docs/settings/
-    # ".gemini/antigravity-cli/settings.json".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.gemini/antigravity-cli/settings.json;
+    # ".gemini/antigravity-cli/settings.json".source = link ./dotfiles/.gemini/antigravity-cli/settings.json;
     # See: https://antigravity.google/docs/cli/commands/agents/#creating-custom-agents
-    # ".gemini/config/agents/code-reviewer.md".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.gemini/config/agents/code-reviewer.md;
-    # ".gemini/config/agents/tester.md".source = config.lib.file.mkOutOfStoreSymlink ./dotfiles/.gemini/config/agents/tester.md;
+    # ".gemini/config/agents/code-reviewer.md".source = link ./dotfiles/.gemini/config/agents/code-reviewer.md;
+    # ".gemini/config/agents/tester.md".source = link ./dotfiles/.gemini/config/agents/tester.md;
   };
   home.sessionVariables = {
     EDITOR = "code --wait --new-window";
@@ -66,7 +68,7 @@
     layout = "gb";
     # $ localectl list-x11-keymap-variants gb
     # variant = "intl";
-    variant = "extd";
+    # variant = "extd";
     model = "pc105";
     options = [
       "terminate:ctrl_alt_bksp"
@@ -89,11 +91,14 @@
       monospace = [ "Iosevka" ];
       # serif = [ "Libertinus Serif" ];
       sansSerif = [ "Hanken Grotesk" ];
-      # emoji = [ "Noto Color Emoji" ];
     };
   };
 
-  programs.home-manager= {
+  gtk = {
+    enable = true;
+  };
+
+  programs.home-manager = {
     enable = true;
   };
 }

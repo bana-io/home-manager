@@ -17,7 +17,7 @@ let
     # dconf write /org/gnome/desktop/wm/keybindings/move-to-workspace-down "['disabled']"
     # dconf write /org/gnome/desktop/wm/keybindings/move-to-workspace-up "['disabled']"
     "org/gnome/desktop/wm/keybindings" = {
-      "close" = ["<Super>q"];
+      "close" = [ "<Super>q" ];
       "move-to-workspace-down" = [ ];
       "move-to-workspace-left" = [
         "<Super><Shift>Page_Up"
@@ -44,7 +44,7 @@ let
       "switch-to-workspace-up" = [ ];
     };
     "org/gnome/desktop/wm/preferences" = {
-      button-layout= "appmenu:minimize,maximize,close";
+      button-layout = "appmenu:minimize,maximize,close";
       "num-workspaces" = 2;
     };
     "org/gnome/mutter" = {
@@ -54,7 +54,12 @@ let
       "overlay-key" = "Super_L";
     };
     "org/gnome/desktop/input-sources" = {
-      sources = [ (mkTuple [ "xkb" "gb" ]) ];
+      sources = [
+        (mkTuple [
+          "xkb"
+          "gb"
+        ])
+      ];
       xkb-options = [ "terminate:ctrl_alt_bksp" ];
     };
     "org/gnome/desktop/interface" = {
@@ -82,16 +87,19 @@ let
       "cursor-blink-mode" = "on";
       "default-profile-uuid" = "dbc54e16f7f83352e135295d6ad13be4";
       "profile-uuids" = "['dbc54e16f7f83352e135295d6ad13be4', '6fa7b044c2c831e3184750c36ad14020']";
-      "window-size" = mkTuple [ (mkUint32 227) (mkUint32 43) ];
+      "window-size" = mkTuple [
+        (mkUint32 227)
+        (mkUint32 43)
+      ];
     };
     "org/gnome/Ptyxis/Profiles/6fa7b044c2c831e3184750c36ad14020" = {
       "label" = "default";
-      "scrollback-lines" = 9999;
+      "scrollback-lines" = 2147483617;
     };
     "org/gnome/Ptyxis/Profiles/dbc54e16f7f83352e135295d6ad13be4" = {
       "bold-is-bright" = true;
       "label" = "profile-00";
-      "scrollback-lines" = 99999999;
+      "scrollback-lines" = 2147483617;
     };
     "org/gnome/Ptyxis/Shortcuts" = {
       "reset" = "<Control>l";
@@ -118,7 +126,7 @@ let
     };
     "org/gnome/shell" = {
       "disable-user-extensions" = false;
-       # "enabled-extensions" = ['GPaste@gnome-shell-extensions.gnome.org', 'ubuntu-dock@ubuntu.com', 'tiling-assistant@ubuntu.com', 'dash-to-dock@micxgx.gmail.com', 'appindicatorsupport@rgcjonas.gmail.com', 'launch-new-instance@gnome-shell-extensions.gcampax.github.com', 'tiling-assistant@leleat-on-github'];
+      # "enabled-extensions" = ['GPaste@gnome-shell-extensions.gnome.org', 'ubuntu-dock@ubuntu.com', 'tiling-assistant@ubuntu.com', 'dash-to-dock@micxgx.gmail.com', 'appindicatorsupport@rgcjonas.gmail.com', 'launch-new-instance@gnome-shell-extensions.gcampax.github.com', 'tiling-assistant@leleat-on-github'];
       "enabled-extensions" = with pkgs.gnomeExtensions; [
         "GPaste@gnome-shell-extensions.gnome.org"
         dash-to-dock.extensionUuid

@@ -10,7 +10,8 @@
     ];
     settings = {
       "*" = {
-        IdentityFile = "~/.ssh/id_ed25519";
+        # IdentityFile = "~/.ssh/id_ed25519";
+        IdentityFile = "~/.ssh/id_mldsa44_ed25519";
         ForwardAgent = true;
         StrictHostKeyChecking = "no";
         UserKnownHostsFile = "/dev/null";

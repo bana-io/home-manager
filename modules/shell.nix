@@ -12,9 +12,9 @@
     autosuggestion.enable = true;
     historySubstringSearch.enable = true;
     syntaxHighlighting.enable = true;
-    # fastSyntaxHighlighting = {
-    #   enable = true;
-    # };
+    setOptions = [
+      "EXTENDED_GLOB"
+    ];
     shellAliases = {
       # copy = "xclip -selection clipboard";
       # paste = "xclip -o -selection clipboard";
@@ -133,32 +133,6 @@
         symbol = " ";
         # style = 'bold green';
       };
-      # custom.local_ipv4 = {
-      #   command = ''
-      #     ipv4_address=''$(hostname -I | awk '{print ''$1}')
-      #     hostname_hash="$(echo "''$HOSTNAME" | md5sum | awk '{print ''$1}')"
-      #     colors=( 1 2 3 4 5 6 7 )
-      #     # Convert into a positive integer.
-      #     color_index=''$(( 0x''$hostname_hash % ''${#colors[@]} ))
-      #     if [[ ''$color_index -lt 0 ]]; then
-      #       color_index=''$(( -''$color_index ))
-      #     fi
-      #     color=''${colors[''$color_index]}
-      #     printf '\033[38;5;%sm%s\033[0m' "$color" "$ipv4_address"
-      #   '';
-      #   shell = [
-      #     "bash"
-      #     "--noprofile"
-      #     "--norc"
-      #   ];
-      #   when = true;
-      #   unsafe_no_escape = true;
-      #   format = "[$output](bold)";
-      #   # format = "[$output](bold bg:white)";
-      #   # format = "\$all\@[$output](bold)\$directory";
-      # };
-      # format = "$all $fill \${custom.local_ipv4} $line_break$character";
-      # # format = "$all\${custom.local_ipv4} $directory$status$character";
     };
   };
 
