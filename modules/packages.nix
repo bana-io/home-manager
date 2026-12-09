@@ -262,16 +262,18 @@ in
       # fira-sans # included by `google-fonts`
       # google-fonts
       cascadia-code
-      corefonts
-      vista-fonts
+      # corefonts
+      # vista-fonts
       # wineWow64Packages.fonts
-      hanken-grotesk
+
+      # hanken-grotesk
 
       # # Window manager:
       # hyprland
       # wofi swaybg wlsunset wl-clipboard hyprland
     ]
-    ++ [
-      inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-    ];
+    ;
+    # ++ [
+    #   inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
+    # ];
 }
