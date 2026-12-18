@@ -13,27 +13,27 @@
     settings = {
       dialect = "uk";
       auto_sync = true;
-      sync_frequency = "0";
+      sync_frequency = "1s";
       # search_mode = "daemon-fuzzy";
-      "output" = {
+      output = {
         enabled = true;
         max_output_size = "128MB";
         max_disk_usage = "unlimited";
-        "sync" = true;
+        sync = true;
       };
-      "daemon" = {
+      daemon = {
         enabled = true;
         autostart = true;
-        sync_frequency = "0";
+        sync_frequency = "1s";
       };
-      "pty_proxy" = {
+      pty_proxy = {
         enabled = true;
       };
-      ai = {
-        enabled = true;
-        model = "meta.llama-3.3-70b-instruct";
-        endpoint = "http://oci.bana.io:8080";
-      };
+      # ai = {
+      #   enabled = true;
+      #   model = "meta.llama-3.3-70b-instruct";
+      #   endpoint = "http://oci.bana.io:8080";
+      # };
       ai.opening = {
         send_cwd = true;
         send_last_command = true;

@@ -1,7 +1,9 @@
 {
     "historySize": 2147483647,
+    "notifications": true,
     "trustedWorkspaces": [
         "/home/mbana/",
+        "/home/ubuntu/",
         "/home/bana-io/",
         "/home/mbana/.config/home-manager",
         "/home/bana-io/.config/home-manager",
@@ -17,5 +19,10 @@
             "command(sudo)",
             "command(git push)"
         ]
-    }
+    },
+    "usageIndicators": [
+        "context",
+        "quota",
+        "reset"
+    ]
 }

@@ -29,6 +29,7 @@
     agenix.url = "github:ryantm/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
   };
+
   # nixConfig = {
   #   substituters = [ "https://hyprland.cachix.org" ];
   #   trusted-substituters = [ "https://hyprland.cachix.org" ];
@@ -60,6 +61,7 @@
   #     "@wheel"
   #   ];
   # };
+
   outputs =
     inputs@{
       self,
@@ -96,6 +98,7 @@
           modules = [
             ./home.nix
             agenix.homeManagerModules.default
+            { home.packages = [ agenix.packages.${system}.default ]; }
             nix-index-database.homeModules.default
             # optional to also wrap and install comma
             { programs.nix-index-database.comma.enable = true; }

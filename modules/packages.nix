@@ -1,5 +1,6 @@
 {
   pkgs,
+  nixpkgs-unstable,
   config,
   inputs,
   ...
@@ -37,10 +38,6 @@ in
     allowUnfreePredicate = _: true;
     android_sdk.accept_license = true;
   };
-
-  # home.packages = [
-  #   inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-  # ];
 
   home.packages =
     with pkgs;
@@ -271,9 +268,5 @@ in
       # # Window manager:
       # hyprland
       # wofi swaybg wlsunset wl-clipboard hyprland
-    ]
-    ;
-    # ++ [
-    #   inputs.agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-    # ];
+    ];
 }

@@ -17,7 +17,7 @@ let
     # dconf write /org/gnome/desktop/wm/keybindings/move-to-workspace-down "['disabled']"
     # dconf write /org/gnome/desktop/wm/keybindings/move-to-workspace-up "['disabled']"
     "org/gnome/desktop/wm/keybindings" = {
-      "close" = [ "<Super>q" ];
+      "close" = [ "<Control><Shift>q" ];
       "move-to-workspace-down" = [ ];
       "move-to-workspace-left" = [
         "<Super><Shift>Page_Up"
@@ -70,11 +70,17 @@ let
       "gtk-enable-primary-paste" = true;
       "cursor-size" = 32;
       "locate-pointer" = true;
-      "monospace-font-name" = "Iosevka 11";
       "toolkit-accessibility" = false;
       # "cursor-theme" = "oxy-yellow";
       # "gtk-theme" = "Yaru-dark";
       # "icon-theme" = "Yaru-dark";
+      "document-font-name" = "Adwaita Sans 10";
+      "font-name" = "Adwaita Sans 10";
+      "monospace-font-name" = "Iosevka 11";
+      "font-antialiasing" = "rgba";
+      "font-hinting" = "slight";
+      "gtk-theme" = "Adwaita";
+      "icon-theme" = "Adwaita";
     };
     "org/gtk/gtk4/settings/file-chooser" = {
       "show-hidden" = true;
@@ -84,22 +90,39 @@ let
       "open-centered" = true;
     };
     "org/gnome/Ptyxis" = {
-      "cursor-blink-mode" = "on";
       "default-profile-uuid" = "dbc54e16f7f83352e135295d6ad13be4";
-      "profile-uuids" = "['dbc54e16f7f83352e135295d6ad13be4', '6fa7b044c2c831e3184750c36ad14020']";
-      "window-size" = mkTuple [
+      "profile-uuids" = "['dbc54e16f7f83352e135295d6ad13be4', '79e4e3d6f4e1a52e0b6d14366b255c9d']";
+      "window-size"= mkTuple [
         (mkUint32 227)
         (mkUint32 43)
       ];
+      "palette" = "gnome";
+      "cursor-blink-mode" = "on";
+      "default-columns"= mkUint32 138;
+      "default-rows" = mkUint32 36;
+      "bold-is-bright" = true;
+      "limit-scrollback" = false;
+      "cjk-ambiguous-width" = "wide";
     };
-    "org/gnome/Ptyxis/Profiles/6fa7b044c2c831e3184750c36ad14020" = {
+    "org/gnome/Ptyxis/Profiles/79e4e3d6f4e1a52e0b6d14366b255c9d" = {
       "label" = "default";
-      "scrollback-lines" = 2147483617;
+      "palette" = "gnome";
+      "cursor-blink-mode" = "on";
+      "default-columns"= mkUint32 138;
+      "default-rows" = mkUint32 36;
+      "bold-is-bright" = true;
+      "limit-scrollback" = false;
+      "cjk-ambiguous-width" = "wide";
     };
     "org/gnome/Ptyxis/Profiles/dbc54e16f7f83352e135295d6ad13be4" = {
+      "label" = "ptyxis-gnome-00";
+      "palette" = "gnome";
+      "cursor-blink-mode" = "on";
+      "default-columns"= mkUint32 138;
+      "default-rows" = mkUint32 36;
       "bold-is-bright" = true;
-      "label" = "profile-00";
-      "scrollback-lines" = 2147483617;
+      "limit-scrollback" = false;
+      "cjk-ambiguous-width" = "wide";
     };
     "org/gnome/Ptyxis/Shortcuts" = {
       "reset" = "<Control>l";
