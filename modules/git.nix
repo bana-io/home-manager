@@ -1,4 +1,5 @@
 {
+  pkgs,
   ...
 }:
 {
@@ -59,6 +60,19 @@
         amend = "commit --amend -CHEAD --signoff";
         cm = "!git commit --verbose --signoff --file ''$(pwd)/.ignore/COMMIT_MESSAGE.md";
       };
+      # Fix: https://github.com/nix-community/home-manager/issues/542#issuecomment-457954666
+      # Error:
+      # ```
+      # $ git lfs install
+      # warning: the "filter.lfs.clean" attribute should be "git-lfs clean -- %f" but is "/nix/store/829imak4db7f6bsbrpql3ncp0q89yhym-git-lfs-3.8.1/bin/git-lfs clean -- %f"
+      # Run `git lfs install --force` to reset Git configuration.
+      # ```
+      # "filter \"lfs\"" = {
+      #   clean = "${pkgs.git-lfs}/bin/git-lfs clean -- %f";
+      #   smudge = "${pkgs.git-lfs}/bin/git-lfs smudge --skip -- %f";
+      #   process = "${pkgs.git-lfs}/bin/git-lfs filter-process --skip";
+      #   required = true;
+      # };
     };
   };
 }

@@ -238,6 +238,7 @@ in
       # Chat
       element-desktop
       discord
+      telegram-desktop
 
       # Cloud Computing:
       oci-cli
