@@ -10,9 +10,6 @@ let
     inherit (pkgs.stdenv.hostPlatform) system;
     inherit (config.nixpkgs) config;
   };
-  google-cloud-sdk = pkgs.google-cloud-sdk.withExtraComponents( with pkgs.google-cloud-sdk.components; [
-    gke-gcloud-auth-plugin
-  ]);
   skipFonts = builtins.getEnv "HM_SKIP_FONTS" == "1";
   # Workaround for vendored libbpf-sys 1.5.0 shadowing <linux/types.h> without
   # __u128/__s128, which breaks compilation against newer Linux aarch64 headers
