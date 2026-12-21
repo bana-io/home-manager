@@ -41,5 +41,4 @@
   home.shell.enableZshIntegration = true;
   targets.genericLinux.enable = true;
   news.display = "silent";
-
 }
