@@ -11,10 +11,8 @@ in
     ".config/ghostty/config.ghostty".source = mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/ghostty/config.ghostty";
     ".config/tio/config".source = mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/tio/config";
 
-    ".config/containers/registries.conf".source = mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/containers/registries.conf";
+    # ".config/containers/registries.conf".source = mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/containers/registries.conf";
 
-    # Will allow us to install global npm packages without sudo and without polluting the Nix store.
-    ".npmrc".source = mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.npmrc";
     ".config/gh/config.yml".source = mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/gh/config.yml";
     ".tmux.conf".source = mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.tmux.conf";
     ".gdbinit".source = mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.gdbinit";

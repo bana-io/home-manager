@@ -5,13 +5,18 @@
 {
   nix = {
     package = pkgs.nix;
-    settings.experimental-features = [
-      "nix-command" "flakes"
-    ];
-    gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 7d";
+    settings = {
+      experimental-features = [
+        "flakes"
+        "nix-command"
+        "pipe-operators"
+      ];
+      cores = 16;
+      http-connections = 512;
+      http3 = true;
+      keep-going = true;
+      # Does not seem to work.
+      # pre-build-hook = "";
     };
   };
 }

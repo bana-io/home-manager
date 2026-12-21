@@ -7,10 +7,10 @@ Nix Home Manager configuration, see <https://nix-community.github.io/home-manage
 ### Ubuntu
 
 ```sh
-sudo apt update -y && sudo apt install -y curl git dconf-service zsh
+sudo apt update -y
+sudo apt install -y curl git zsh dconf-service 
 sh <(curl --proto '=https' --tlsv1.2 -L https://nixos.org/nix/install) --daemon
-# Restart shell, reboot, logout an log back in or start a new shell.
-exit
+exec bash
 ```
 
 ### Fedora
@@ -18,22 +18,28 @@ exit
 See detailed user guide at <https://computingforgeeks.com/nix-package-manager-fedora/>:
 
 ```sh
-sudo dnf update -y && sudo dnf install -y nix nix-daemon zsh git
+sudo dnf update -y
+sudo dnf install -y curl git zsh nix nix-daemon
 sudo systemctl enable --now nix-daemon.service
-sudo systemctl restart --now nix-daemon.service
-# Restart shell, reboot, logout an log back in or start a new shell.
+exec bash
 ```
 
 ## Install and Configure `home-manager`
 
 ```sh
-install -D <(printf '%s\n' "experimental-features = nix-command flakes") ~/.config/nix/nix.conf
-echo "trusted-users = root @wheel" | sudo tee -a /etc/nix/nix.conf
-sudo systemctl restart --now nix-daemon.service
 git clone https://github.com/bana-io/home-manager.git ~/.config/home-manager
-# Remove `HM_SKIP_FONTS=1` if you are installing in a desktop environment.
-HM_SKIP_FONTS=1 nix run home-manager/master -- switch --flake .
+# `export IS_HEADLESS=1` # If you are installing in on a headless server, add this variable.
+nix --extra-experimental-features 'flakes' run home-manager/release-26.11 -- switch --impure
+sudo systemctl restart --now nix-daemon.service
 sudo chsh --shell /usr/bin/zsh $(whoami)
+exec zsh
 ```
 
-Then start a new shell or optionally just reboot.
+## Modifications
+
+Upon modifying `~/.config/home-manager/*` execute the command below:
+
+```sh
+home-manager switch --impure
+```
+

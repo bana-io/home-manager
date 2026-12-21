@@ -60,7 +60,7 @@ let
           "gb"
         ])
       ];
-      xkb-options = [ "terminate:ctrl_alt_bksp" ];
+      xkb-options = [ "custom:rwin_menu" ];
     };
     "org/gnome/desktop/interface" = {
       "clock-show-seconds" = true;
@@ -102,7 +102,7 @@ let
       "default-rows" = mkUint32 36;
       "bold-is-bright" = true;
       "limit-scrollback" = false;
-      "cjk-ambiguous-width" = "wide";
+      "cjk-ambiguous-width" = "narrow";
     };
     "org/gnome/Ptyxis/Profiles/79e4e3d6f4e1a52e0b6d14366b255c9d" = {
       "label" = "default";
@@ -112,7 +112,7 @@ let
       "default-rows" = mkUint32 36;
       "bold-is-bright" = true;
       "limit-scrollback" = false;
-      "cjk-ambiguous-width" = "wide";
+      "cjk-ambiguous-width" = "narrow";
     };
     "org/gnome/Ptyxis/Profiles/dbc54e16f7f83352e135295d6ad13be4" = {
       "label" = "ptyxis-gnome-00";

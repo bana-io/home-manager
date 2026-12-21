@@ -2,12 +2,13 @@
   lib,
   config,
   pkgs,
+  pkgsUnstable,
   ...
 }:
 {
   programs.atuin = {
     enable = true;
-    # package = pkgsUnstable.atuin;
+    package = pkgsUnstable.atuin;
     enableZshIntegration = true;
     flags = [ "--disable-up-arrow" ]; # or --disable-ctrl-r
     settings = {
@@ -29,15 +30,15 @@
       pty_proxy = {
         enabled = true;
       };
-      # ai = {
-      #   enabled = true;
-      #   model = "meta.llama-3.3-70b-instruct";
-      #   endpoint = "http://oci.bana.io:8080";
+      # # ai = {
+      # #   enabled = true;
+      # #   model = "meta.llama-3.3-70b-instruct";
+      # #   endpoint = "http://oci.bana.io:8080";
+      # # };
+      # ai.opening = {
+      #   send_cwd = true;
+      #   send_last_command = true;
       # };
-      ai.opening = {
-        send_cwd = true;
-        send_last_command = true;
-      };
     };
     daemon = {
       enable = true;

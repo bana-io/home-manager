@@ -1,16 +1,10 @@
 {
   pkgs,
-  nixpkgs-unstable,
-  config,
-  inputs,
+  pkgsUnstable,
   ...
 }:
 let
-  pkgsUnstable = import inputs.nixpkgs-unstable {
-    inherit (pkgs.stdenv.hostPlatform) system;
-    inherit (config.nixpkgs) config;
-  };
-  skipFonts = builtins.getEnv "HM_SKIP_FONTS" == "1";
+  isHeadless = builtins.getEnv "IS_HEADLESS" == "1";
   # Workaround for vendored libbpf-sys 1.5.0 shadowing <linux/types.h> without
   # __u128/__s128, which breaks compilation against newer Linux aarch64 headers
   # (asm/sigcontext.h, asm/ptrace.h).
@@ -78,6 +72,7 @@ in
       restic
 
       # Nix stuff:
+      nh
       nix-zsh-completions
       statix
       nix-diff
@@ -105,7 +100,7 @@ in
       zoxide
       delta
       lsd
-      pkgsUnstable.atuin
+      # pkgsUnstable.atuin
       hexyl
       difftastic
       tealdeer
@@ -154,7 +149,7 @@ in
       tree
       htop
       btop
-      # glances
+    #   glances
       powertop
 
       # Networking stuff:
@@ -252,7 +247,7 @@ in
         azure-cli-extensions.ssh
       ])
     ]
-    ++ lib.optionals (!skipFonts) [
+    ++ lib.optionals (!isHeadless) [
       # Fonts:
       iosevka
       fira
