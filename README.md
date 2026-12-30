@@ -40,6 +40,7 @@ exec zsh
 Upon modifying `~/.config/home-manager/*` execute the command below:
 
 ```sh
+home-manager switch --impure
+# Or if that fails, try the below:
 home-manager --extra-experimental-features "nix-command flakes pipe-operators" switch --impure
 ```
-

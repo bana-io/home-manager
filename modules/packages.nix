@@ -217,7 +217,6 @@ in
       # wezterm
       tio
       wl-clipboard
-      ghostty
 
       # Android:
       # android-tools
@@ -234,7 +233,11 @@ in
       gnomeExtensions.tiling-assistant
 
       # Cloud Computing:
-      (google-cloud-sdk.withExtraComponents [ google-cloud-sdk.components.gke-gcloud-auth-plugin ])
+      # (google-cloud-sdk.withExtraComponents [
+      #   google-cloud-sdk.components.gke-gcloud-auth-plugin
+      # ])
+      google-cloud-sdk
+
       (azure-cli.withExtensions [
         azure-cli-extensions.support
         azure-cli-extensions.account
@@ -267,5 +270,9 @@ in
       element-desktop
       discord
       telegram-desktop
+
+      # Terminal
+      ghostty
+
     ];
 }
