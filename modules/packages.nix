@@ -214,7 +214,6 @@ in
       # claude-code
 
       # Terminal:
-      # wezterm
       tio
       wl-clipboard
 
@@ -261,6 +260,8 @@ in
       # wineWow64Packages.fonts
 
       # hanken-grotesk
+
+      noto-fonts-color-emoji
 
       # # Window manager:
       # hyprland
