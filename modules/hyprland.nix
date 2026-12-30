@@ -1,9 +1,4 @@
-{
-  inputs,
-  pkgs,
-  pkgsUnstable,
-  ...
-}:
+_:
 {
   # wayland.windowManager.hyprland = {
   #   enable = true;

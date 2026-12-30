@@ -1,9 +1,4 @@
-{
-  lib,
-  config,
-  pkgs,
-  ...
-}:
+_:
 {
   programs.starship = {
     enable = true;

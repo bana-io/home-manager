@@ -1,14 +1,15 @@
-#!/bin/sh
+#!/usr/bin/env bash
+set -xeuo pipefail
 # From: https://github.com/HunterXProgrammer/Tasker-MdtestV5/blob/main/res/build_dynamic.sh?raw=true
 
 pkg update -y
 pkg upgrade -y
 
 if [ -n "$TERMUX_VERSION" ]; then
-	pkg update -y
+  pkg update -y
 else
-	echo "This script should run on Termux"
-	exit 1
+  echo "This script should run on Termux"
+  exit 1
 fi
 
 yes | pkg install -y p7zip ldd binutils command-not-found tur-repo root-repo x11-repo llvm
@@ -16,6 +17,7 @@ yes | pkg install -y p7zip ldd binutils command-not-found tur-repo root-repo x11
 mkdir -pv "build" || echo 'already exists'
 cd build || exit
 
+# shellcheck disable=SC2016
 package_script='#!/system/bin/sh
 
 dir="$(cd "$(dirname "$0")"; pwd)"
@@ -35,48 +37,48 @@ else
 fi'
 
 if [ -n "$*" ]; then
-    package_list=("$@")
+  package_list=("$@")
 else
-    package_list=("ffmpeg")
+  package_list=("ffmpeg")
 fi
 
 echo ""
 
 for package in "${package_list[@]}"; do
-    is_valid="true"
-    echo "  Selected package ${package}..."
-    if ! command -v "$package" &>/dev/null; then
-        pkg_install="$("$PREFIX/libexec/termux/command-not-found" "$package" 2>&1 | grep "pkg install" | head -n 1 | sed "s/.* //g")"
-        if [ -n "$pkg_install" ]; then
-            echo ""
-            yes | pkg install -y "$pkg_install"
-            is_valid="true"
-        else
-            echo -e "\n  Package ${package} not valid. Skipping..."
-            is_valid="false"
-        fi
+  is_valid="true"
+  echo "  Selected package ${package}..."
+  if ! command -v "$package" &>/dev/null; then
+    pkg_install="$("$PREFIX/libexec/termux/command-not-found" "$package" 2>&1 | grep "pkg install" | head -n 1 | sed "s/.* //g")"
+    if [ -n "$pkg_install" ]; then
+      echo ""
+      yes | pkg install -y "$pkg_install"
+      is_valid="true"
+    else
+      echo -e "\n  Package ${package} not valid. Skipping..."
+      is_valid="false"
+    fi
+  fi
+  if [ "$is_valid" = "true" ]; then
+    rm -rf "${package}.zip" "$package" "${package}.bin" "lib-$package" &>/dev/null
+    echo -e "\n  Checking package..."
+    if ! readelf -d "$(command -v "$package")" 2>/dev/null | grep -q "Dynamic section at"; then
+      is_valid="false"
     fi
     if [ "$is_valid" = "true" ]; then
-        rm -rf "${package}.zip" "$package" "${package}.bin" "lib-$package" &>/dev/null
-        echo -e "\n  Checking package..."
-        if ! readelf -d "$(command -v "$package")" 2>/dev/null | grep -q "Dynamic section at"; then
-            is_valid="false"
-        fi
-        if [ "$is_valid" = "true" ]; then
-            echo "$package_script" > "$package"
-            cp -L "$(command -v "$package")" "${package}.bin"
-            mkdir -p "lib-$package"
-            echo -e "\n  Getting dependencies..."
-            for libpath in $(ldd "$(command -v "$package")" | grep -F "/data/data/com.termux/" | sed "s/.* \//\//" | sed "s/ .*//"); do
-                cp -L "$libpath" "lib-$package" &>/dev/null
-            done
-            echo -e "\n  Zipping package..."
-            chmod 755 "$package" "${package}.bin" &>/dev/null
-            chmod -R 755 "lib-$package" &>/dev/null
-            7z a -tzip -mx=9 -bd -bso0 "${package}.zip" "$package" "${package}.bin" "lib-$package"
-        else
-            echo -e "\n  Package ${package} not valid. Skipping..."
-        fi
-        echo -e "\n  Done\n\n-------\n"
+      echo "$package_script" >"$package"
+      cp -L "$(command -v "$package")" "${package}.bin"
+      mkdir -p "lib-$package"
+      echo -e "\n  Getting dependencies..."
+      for libpath in $(ldd "$(command -v "$package")" | grep -F "/data/data/com.termux/" | sed "s/.* \//\//" | sed "s/ .*//"); do
+        cp -L "$libpath" "lib-$package" &>/dev/null
+      done
+      echo -e "\n  Zipping package..."
+      chmod 755 "$package" "${package}.bin" &>/dev/null
+      chmod -R 755 "lib-$package" &>/dev/null
+      7z a -tzip -mx=9 -bd -bso0 "${package}.zip" "$package" "${package}.bin" "lib-$package"
+    else
+      echo -e "\n  Package ${package} not valid. Skipping..."
     fi
+    echo -e "\n  Done\n\n-------\n"
+  fi
 done

@@ -164,7 +164,7 @@ in
 {
   dconf = {
     enable = true;
-    settings = settings;
+    inherit settings;
     databases."user" = settings;
   };
 

@@ -1,6 +1,4 @@
-{
-  ...
-}:
+_:
 {
   xdg = {
     enable = true;

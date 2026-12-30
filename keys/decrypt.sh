@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -x
 
-   cd ~/.ssh
+cd "$HOME/.ssh" || exit
 # ls --ignore=*.pub -1 id* | xargs -I{} age --decrypt --passphrase --armor --output ~/.config/home-manager/dotfiles/.ssh/{} {}
 
 export AGE_PASSPHRASE='<PASSWORD>'

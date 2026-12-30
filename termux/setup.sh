@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+set -xeuo pipefail
 
 function enable_and_start_service_sshd() {
   sv-enable sshd
@@ -47,7 +48,7 @@ pkg upgrade -y
 # npm config set python python3
 # node -v
 
-cp -vr \
+cp -vR \
   .config \
   .ssh \
   .zshrc \
@@ -55,7 +56,7 @@ cp -vr \
   .zsh_history \
   ~/
 
-cp -vr \
+cp -vR \
   .termux \
   ~/.termux/
 
@@ -78,4 +79,4 @@ cp -vr \
 
 enable_and_start_service_sshd
 
-chsh -s zsh $(whoami)
+chsh -s zsh "$(whoami)"

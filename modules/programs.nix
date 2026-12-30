@@ -1,10 +1,4 @@
-{
-  pkgs,
-  pkgsUnstable,
-  ...
-}:
-let
-in
+_:
 {
   programs.home-manager = {
     enable = true;

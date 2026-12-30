@@ -1,7 +1,4 @@
-{
-  lib,
-  ...
-}:
+_:
 {
   # home.activation = {
   #   setupSystem = lib.hm.dag.entryAfter [ "writeBoundary" ] ''

@@ -1,6 +1,4 @@
-{
-  ...
-}:
+_:
 {
   gtk = {
     enable = true;

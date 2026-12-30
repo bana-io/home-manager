@@ -1,10 +1,6 @@
 #inputs@{
 {
-  pkgs,
-  pkgsUnstable,
   lib,
-  config,
-  inputs,
   ...
 }:
 {

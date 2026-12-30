@@ -1,6 +1,4 @@
-{
-  ...
-}:
+_:
 {
   home.keyboard = {
     enable = true;

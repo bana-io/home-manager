@@ -1,6 +1,4 @@
-{
-  ...
-}:
+_:
 {
   # services.podman.enable = true;
   # Does not work with home-manager on non-NixOS systems.
