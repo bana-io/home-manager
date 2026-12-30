@@ -30,14 +30,6 @@
       "$HOME/.npm/bin"
     ];
   };
-  home.keyboard = {
-    layout = "gb";
-    model = "pc105";
-    options = "custom:rwin_menu";
-    # variant = "intl";
-    # variant = "extd";
-    # variant = "";
-  };
   home.shell.enableZshIntegration = true;
   targets.genericLinux.enable = true;
   news.display = "silent";

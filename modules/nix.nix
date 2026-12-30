@@ -7,8 +7,8 @@
     package = pkgs.nix;
     settings = {
       experimental-features = [
-        "flakes"
         "nix-command"
+        "flakes"
         "pipe-operators"
       ];
       cores = 16;
