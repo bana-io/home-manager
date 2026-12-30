@@ -230,10 +230,6 @@ in
       gnomeExtensions.pop-shell
       gnomeExtensions.tiling-assistant
 
-      # Chat
-      element-desktop
-      discord
-      telegram-desktop
 
       # Cloud Computing:
       (google-cloud-sdk.withExtraComponents [google-cloud-sdk.components.gke-gcloud-auth-plugin])
@@ -264,5 +260,10 @@ in
       # # Window manager:
       # hyprland
       # wofi swaybg wlsunset wl-clipboard hyprland
+
+      # Chat
+      element-desktop
+      discord
+      telegram-desktop
     ];
 }
