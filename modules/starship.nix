@@ -21,10 +21,10 @@ _:
       #   show_notifications = true;
       # };
       localip = {
-        ssh_only = true;
-        format = "@[$localipv4](bold red)";
+        ssh_only = false;
+        # format = "@[$localipv4](bold red)";
         # Use `${custom.local_ipv4}` instead, when this is disabled.
-        disabled = true;
+        disabled = false;
       };
       username = {
         disabled = false;
