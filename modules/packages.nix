@@ -29,7 +29,8 @@ in
 {
   nixpkgs.config = {
     allowUnfree = true;
-    allowUnfreePredicate = _: true;
+    # allowUnfreePredicate = _: true;
+    allowUnfreePredicate = (pkg: true);
     android_sdk.accept_license = true;
   };
 
