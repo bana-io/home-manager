@@ -92,13 +92,13 @@ let
     "org/gnome/Ptyxis" = {
       "default-profile-uuid" = "dbc54e16f7f83352e135295d6ad13be4";
       "profile-uuids" = "['dbc54e16f7f83352e135295d6ad13be4', '79e4e3d6f4e1a52e0b6d14366b255c9d']";
-      "window-size"= mkTuple [
+      "window-size" = mkTuple [
         (mkUint32 227)
         (mkUint32 43)
       ];
       "palette" = "gnome";
       "cursor-blink-mode" = "on";
-      "default-columns"= mkUint32 138;
+      "default-columns" = mkUint32 138;
       "default-rows" = mkUint32 36;
       "bold-is-bright" = true;
       "limit-scrollback" = false;
@@ -108,7 +108,7 @@ let
       "label" = "default";
       "palette" = "gnome";
       "cursor-blink-mode" = "on";
-      "default-columns"= mkUint32 138;
+      "default-columns" = mkUint32 138;
       "default-rows" = mkUint32 36;
       "bold-is-bright" = true;
       "limit-scrollback" = false;
@@ -118,7 +118,7 @@ let
       "label" = "ptyxis-gnome-00";
       "palette" = "gnome";
       "cursor-blink-mode" = "on";
-      "default-columns"= mkUint32 138;
+      "default-columns" = mkUint32 138;
       "default-rows" = mkUint32 36;
       "bold-is-bright" = true;
       "limit-scrollback" = false;

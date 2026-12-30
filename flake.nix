@@ -1,5 +1,5 @@
 {
-  description = "`home-manager` configuration for `mbana` targeting multiple architectures.";
+  description = "`home-manager` configuration for `/home/<username>` targeting multiple architectures.";
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
@@ -12,52 +12,50 @@
     nix-index-database.inputs.nixpkgs.follows = "nixpkgs";
 
     flake-utils.url = "github:numtide/flake-utils";
+
     treefmt-nix.url = "github:numtide/treefmt-nix";
 
     nixgl.url = "github:nix-community/nixGL";
-
-    # hyprland.url = "github:hyprwm/Hyprland";
-    # hyprland-plugins = {
-    #   url = "github:hyprwm/hyprland-plugins";
-    #   inputs.hyprland.follows = "hyprland";
-    # };
-    # hyprland-contrib = {
-    #   url = "github:hyprwm/contrib";
-    #   inputs.nixpkgs.follows = "hyprland/nixpkgs";
-    # };
-
-    # agenix.url = "github:ryantm/agenix";
-    # agenix.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
     inputs@{
+      self,
       nixpkgs,
       nixpkgs-unstable,
-      treefmt-nix,
       home-manager,
       flake-utils,
       nix-index-database,
       nixgl,
-      # agenix,
+      treefmt-nix,
       ...
     }:
+    let
+      username = builtins.getEnv "USER";
+      homeDirectory = builtins.getEnv "HOME";
+    in
     flake-utils.lib.eachDefaultSystem (
       system:
       let
-        username = builtins.getEnv "USER";
-        homeDirectory = builtins.getEnv "HOME";
         pkgs = import nixpkgs {
           inherit system;
+          config.allowUnfree = true;
           overlays = [ nixgl.overlay ];
         };
         pkgsUnstable = import nixpkgs-unstable {
           inherit system;
+          config.allowUnfree = true;
           overlays = [ nixgl.overlay ];
         };
+        treefmtEval = treefmt-nix.lib.evalModule pkgs ./treefmt.nix;
       in
       {
-        formatter = treefmt-nix.lib.mkWrapper pkgs ./treefmt.nix;
+        # for `nix fmt`
+        formatter = treefmtEval.config.build.wrapper;
+        # for `nix flake check`
+        checks = {
+          formatting = treefmtEval.config.build.check self;
+        };
         legacyPackages.homeConfigurations."${username}" = home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           extraSpecialArgs = { inherit inputs pkgsUnstable; };
@@ -71,12 +69,8 @@
             nix-index-database.homeModules.default
             # optional to also wrap and install comma
             { programs.nix-index-database.comma.enable = true; }
-            # agenix.homeManagerModules.default
-            # { home.packages = [ agenix.packages.${system}.default ]; }
           ];
         };
       }
     );
 }
-
-# environment.systemPackages = [ agenix.packages."${system}".default ];

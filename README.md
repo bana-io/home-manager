@@ -29,7 +29,7 @@ exec bash
 ```sh
 git clone https://github.com/bana-io/home-manager.git ~/.config/home-manager
 # `export IS_HEADLESS=1` # If you are installing in on a headless server, add this variable.
-nix --extra-experimental-features 'nix-command flakes pipe-operators' run home-manager/release-26.11 -- switch --impure
+nix --extra-experimental-features "nix-command flakes pipe-operators" run home-manager/release-26.11 -- switch --impure --extra-experimental-features "nix-command flakes pipe-operators"
 sudo systemctl restart --now nix-daemon.service
 sudo chsh --shell /usr/bin/zsh $(whoami)
 exec zsh
@@ -40,6 +40,6 @@ exec zsh
 Upon modifying `~/.config/home-manager/*` execute the command below:
 
 ```sh
-home-manager switch --impure --extra-experimental-features 'nix-command flakes pipe-operators'
+home-manager --extra-experimental-features "nix-command flakes pipe-operators" switch --impure
 ```
 

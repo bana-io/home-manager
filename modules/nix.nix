@@ -18,5 +18,8 @@
       # Does not seem to work.
       # pre-build-hook = "";
     };
+    extraOptions = ''
+      experimental-features = nix-command flakes pipe-operators
+    '';
   };
 }

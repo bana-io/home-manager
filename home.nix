@@ -31,6 +31,7 @@
     ];
   };
   home.shell.enableZshIntegration = true;
+  home.shell.enableShellIntegration = true;
   targets.genericLinux.enable = true;
   news.display = "silent";
 }

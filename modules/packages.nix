@@ -84,6 +84,8 @@ in
       # nix-index
       # comma
       nixfmt-tree
+      deadnix
+      statix
 
       # Rust tools/stuff:
       # https://zaiste.net/posts/shell-commands-rust/
@@ -150,7 +152,7 @@ in
       tree
       htop
       btop
-    #   glances
+      #   glances
       powertop
 
       # Networking stuff:
@@ -231,9 +233,8 @@ in
       gnomeExtensions.pop-shell
       gnomeExtensions.tiling-assistant
 
-
       # Cloud Computing:
-      (google-cloud-sdk.withExtraComponents [google-cloud-sdk.components.gke-gcloud-auth-plugin])
+      (google-cloud-sdk.withExtraComponents [ google-cloud-sdk.components.gke-gcloud-auth-plugin ])
       (azure-cli.withExtensions [
         azure-cli-extensions.support
         azure-cli-extensions.account
