@@ -24,6 +24,8 @@ in
     ".config/ccache/ccache.conf".source =
       mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.config/ccache/ccache.conf";
 
+    ".npmrc".source = mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.npmrc";
+
     ".ssh/id_mldsa44_ed25519.pub".source =
       mkOutOfStoreSymlink "${config.xdg.configHome}/home-manager/dotfiles/.ssh/id_mldsa44_ed25519.pub";
     ".ssh/id_ed25519.pub".source =

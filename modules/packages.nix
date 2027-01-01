@@ -231,6 +231,10 @@ in
       gnomeExtensions.pop-shell
       gnomeExtensions.tiling-assistant
 
+      # Node
+      nodejs
+      yarn
+
       # Cloud Computing:
       # (google-cloud-sdk.withExtraComponents [
       #   google-cloud-sdk.components.gke-gcloud-auth-plugin
@@ -258,14 +262,9 @@ in
       # corefonts
       # vista-fonts
       # wineWow64Packages.fonts
-
       # hanken-grotesk
 
       noto-fonts-color-emoji
-
-      # # Window manager:
-      # hyprland
-      # wofi swaybg wlsunset wl-clipboard hyprland
 
       # Chat
       element-desktop
@@ -274,6 +273,5 @@ in
 
       # Terminal
       ghostty
-
     ];
 }

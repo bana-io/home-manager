@@ -15,13 +15,6 @@ _:
   programs.thunderbird.enable = true;
   programs.uv.enable = true;
   programs.bun.enable = true;
-  programs.npm = {
-    enable = true;
-    settings = {
-      color = true;
-      prefix = "\${HOME}/.npm";
-    };
-  };
   programs.pnpm.enable = true;
   programs.awscli.enable = true;
 
